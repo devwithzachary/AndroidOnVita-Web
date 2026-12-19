@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AndroidOnVita | Android 8.1 Go for PlayStation Vita</title>
+  <meta name="description"
+    content="Run de-Googled Android 8.1 Oreo Go Edition (LineageOS 15.1) on PlayStation Vita and PlayStation TV with Linux 6.12, zero-copy PowerVR SGX543 graphics, Wi-Fi, audio, battery reporting, and F-Droid.">
+  <meta name="keywords"
+    content="AndroidOnVita, Android on PS Vita, PlayStation Vita Android, LineageOS 15.1 Vita, Android 8.1 Go Vita, LinuxOnVita, SGX543, F-Droid Vita, homebrew">
+  <link rel="canonical" href="https://androidonvita.com/">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AndroidOnVita | Android 8.1 Go for PlayStation Vita">
+  <meta property="og:description"
+    content="Android 8.1 Oreo Go Edition running on PlayStation Vita with Linux 6.12, zero-copy SGX543 graphics, Wi-Fi, audio, F-Droid, and optional microG.">
+  <meta property="og:url" content="https://androidonvita.com/">
+  <meta property="og:image" content="https://androidonvita.com/assets/vita_hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Early Theme Init -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("aov-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-left">
+        <a href="#" class="brand">
+          <img src="assets/logo.png" alt="AndroidOnVita Logo" class="brand-logo" width="34" height="34">
+          <span>AndroidOnVita</span>
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#features">Architecture</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#install">Install</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/devwithzachary/AndroidOnVita" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+
+        <a href="#install" class="btn btn-primary btn-sm">Download <span data-latest-version>v0.1.0</span></a>
+
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Release <span data-latest-version>v0.1.0</span> &middot; GPL-3.0 &middot; LineageOS 15.1</p>
+          <h1 class="hero-title">Android 8.1 Go built for PlayStation Vita.</h1>
+          <p class="hero-subtitle">
+            Powered by the shared Linux 6.12 kernel and clean-room PowerVR SGX543 drivers from LinuxOnVita, with zero-copy CDRAM graphics, Wi-Fi, battery telemetry, F-Droid, and optional microG.
+          </p>
+          <div class="hero-actions">
+            <a href="#install" class="btn btn-primary">Download <span data-latest-version>v0.1.0</span></a>
+            <a href="https://github.com/devwithzachary/AndroidOnVita" target="_blank" rel="noopener" class="btn btn-tonal">View Source on GitHub</a>
+            <a href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener" class="btn btn-tonal">Join Discord</a>
+          </div>
+        </div>
+
+        <div class="vita-stage">
+          <figure class="vita-photo-wrap">
+            <img src="assets/vita_hero.png" alt="Sapphire blue PlayStation Vita 1000 running AndroidOnVita v0.1.0" class="vita-photo" width="1340" height="634">
+          </figure>
+
+          <div class="vita-pills">
+            <span class="chip"><strong>24 ms</strong> Launcher Median</span>
+            <span class="chip"><strong>53 ms</strong> SystemUI Median</span>
+            <span class="chip"><strong>11 MB</strong> VitaOS VPK</span>
+            <span class="chip"><strong>Linux 6.12</strong> Shared Kernel</span>
+            <span class="chip"><strong>De-Googled</strong> F-Droid + Optional microG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Architecture</p>
+          <h2 class="section-title">Designed for 512 MB RAM and 444 MHz Cortex-A9.</h2>
+          <p class="section-desc">
+            After benchmarking Android 10 Go on real PS Vita hardware, AndroidOnVita targets Android 8.1 Oreo Go (LineageOS 15.1) for lower RAM usage and direct SGX543 OpenGL ES 2.0 acceleration.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <h3>Zero-Copy CDRAM Graphics</h3>
+            <p>Window buffers live in dedicated 128 MB CDRAM via DRM PRIME and blit straight on the SGX543MP4+, keeping main 512 MB LPDDR2 free for Android apps.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Shared Linux 6.12 Kernel</h3>
+            <p>Builds directly on the LinuxOnVita kernel and clean-room Vita hardware drivers with BinderFS, sync_file, and memfd-backed ashmem compatibility.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-7L10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <h3>Isolated Dual-Boot Storage</h3>
+            <p>Uses its own ANDONVITA Title ID and ux0:android/ folder so AndroidOnVita and LinuxOnVita live side by side without touching VitaOS partitions.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Split-Image Upgrades</h3>
+            <p>Read-only SquashFS system and vendor images stay separate from your userdata.img, enabling updates without wiping installed apps or settings.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+            </div>
+            <h3>De-Googled with F-Droid</h3>
+            <p>Ships without Google Mobile Services bloat. F-Droid comes pre-installed, and an optional microG add-on archive is available when needed.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+            </div>
+            <h3>Handheld Controls Ready</h3>
+            <p>Locked to landscape 960x544 with front touch support, physical Volume buttons mapped to Media volume, PS button Home/LED, and gamepad bindings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Measured on Hardware</p>
+          <h2 class="section-title">Real PS Vita 1000 frame times.</h2>
+          <p class="section-desc">
+            Moving window buffers to zero-copy CDRAM DRM PRIME removed the CDRAM to DRAM to CDRAM pixel copy on every frame. Measured via <code>dumpsys gfxinfo</code> on physical hardware.
+          </p>
+        </div>
+
+        <div class="bench-panel">
+          <div class="bench-row">
+            <div class="bench-meta">
+              <span class="bench-label">SystemUI - Phase 2 Baseline (50th percentile)</span>
+              <span class="bench-val">150 ms</span>
+            </div>
+            <div class="bench-track"><div class="bench-bar" style="width: 100%"></div></div>
+          </div>
+
+          <div class="bench-row">
+            <div class="bench-meta">
+              <span class="bench-label">SystemUI - Pre-Zero-Copy (50th percentile)</span>
+              <span class="bench-val">93 ms</span>
+            </div>
+            <div class="bench-track"><div class="bench-bar" style="width: 62%"></div></div>
+          </div>
+
+          <div class="bench-row">
+            <div class="bench-meta">
+              <span class="bench-label">SystemUI - v0.1.0 Zero-Copy CDRAM (50th percentile)</span>
+              <span class="bench-val">53 ms</span>
+            </div>
+            <div class="bench-track"><div class="bench-bar tertiary" style="width: 35%"></div></div>
+          </div>
+
+          <div class="bench-row">
+            <div class="bench-meta">
+              <span class="bench-label">Trebuchet Launcher - v0.1.0 Zero-Copy CDRAM (50th percentile)</span>
+              <span class="bench-val">24 ms</span>
+            </div>
+            <div class="bench-track"><div class="bench-bar accent" style="width: 16%"></div></div>
+          </div>
+
+          <p class="bench-note">
+            Shorter bars are faster. On v0.1.0, Trebuchet reached 40 ms at the 90th percentile (~25 FPS) and SystemUI dropped from 1050 ms to 150 ms at the 90th percentile.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hardware">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Compatibility</p>
+          <h2 class="section-title">Hardware support matrix (<span data-latest-version>v0.1.0</span>).</h2>
+          <p class="section-desc">
+            Every feature below reflects verified physical hardware status and planned milestones through v1.0.0.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CPU &amp; DVFS (111-444 MHz)</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>Quad-core Cortex-A9 SMP with CPUFreq power HAL</td>
+              </tr>
+              <tr>
+                <td><strong>Display &amp; SGX543 GPU</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>Zero-copy CDRAM DRM PRIME, GLES 2.0, HWC2 composition</td>
+              </tr>
+              <tr>
+                <td><strong>Touchscreen &amp; Controls</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>Front touch, D-Pad, dual sticks, Volume +/- Media keys</td>
+              </tr>
+              <tr>
+                <td><strong>Wi-Fi &amp; Wi-Fi ADB</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>Marvell SD8787 Wi-Fi and TCP port 5555 ADB debugging</td>
+              </tr>
+              <tr>
+                <td><strong>Battery Telemetry</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>Syscon percentage, voltage, temperature, and charge status</td>
+              </tr>
+              <tr>
+                <td><strong>Display Sleep &amp; PS LED</strong></td>
+                <td><span class="badge badge-ok">Working</span></td>
+                <td>OLED/LCD sleep and wake on Power press; PS button blue LED</td>
+              </tr>
+              <tr>
+                <td><strong>Audio (WM1803E + Jack)</strong></td>
+                <td><span class="badge badge-partial">Partial</span></td>
+                <td>TinyALSA HAL active; OMX codec entry for OGG/UI sounds in v0.2.0</td>
+              </tr>
+              <tr>
+                <td><strong>Vita 2000 LCD Backlight</strong></td>
+                <td><span class="badge badge-partial">Testing</span></td>
+                <td>I2C1 PWM HAL implemented; awaiting physical Slim validation</td>
+              </tr>
+              <tr>
+                <td><strong>PlayStation TV (HDMI)</strong></td>
+                <td><span class="badge badge-planned">v0.3.0</span></td>
+                <td>Kernel/DTB ready; Android HDMI, USB host, and Ethernet testing next</td>
+              </tr>
+              <tr>
+                <td><strong>Bluetooth</strong></td>
+                <td><span class="badge badge-planned">v0.3.0</span></td>
+                <td>Deferred pending SD8787 Wi-Fi/BT coexistence in LinuxOnVita</td>
+              </tr>
+              <tr>
+                <td><strong>USB ADB / MTP &amp; IMU</strong></td>
+                <td><span class="badge badge-planned">v0.4.0</span></td>
+                <td>Depends on LinuxOnVita v2.1.0 USB Gadget and motion drivers</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware H.264 Decode</strong></td>
+                <td><span class="badge badge-planned">v0.5.0</span></td>
+                <td>Depends on LinuxOnVita v2.2.0 Toshiba Venezia v4l2_m2m driver</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="callout">
+          <strong>Model-specific display note:</strong> Dynamic backlight brightness control is hardware-specific to <strong>PS Vita 2000 (Slim LCD)</strong> units. <strong>PS Vita 1000 (OLED)</strong> models use fixed hardware gamma (display sleep and wake work, no PWM slider), and <strong>PlayStation TV</strong> uses external HDMI monitor brightness.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Get Started</p>
+          <h2 class="section-title">Download &amp; install <span data-latest-version>v0.1.0</span>.</h2>
+          <p class="section-desc">
+            Choose the lightweight VPK with on-device Wi-Fi download, or the all-in-one offline archive for PC/SD card transfer.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card">
+            <div>
+              <h3>AndroidOnVita.vpk</h3>
+              <span class="download-size">~11 MB &middot; Recommended</span>
+              <p>VitaOS launcher, baremetal loaders, DTBs, and Linux 6.12 kernel with resumable Wi-Fi OS image download.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://github.com/devwithzachary/AndroidOnVita/releases/latest/download/AndroidOnVita.vpk">Download VPK</a>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <h3>Offline Release Archive</h3>
+              <span class="download-size">~446 MB &middot; ZIP</span>
+              <p>Everything in one download: VPK, kernel, loaders, system.img, vendor.img, checksums, and INSTALL.txt.</p>
+            </div>
+            <a class="btn btn-tonal btn-sm" href="https://github.com/devwithzachary/AndroidOnVita/releases/tag/v0.1.0">View Release Assets</a>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <h3>microG Add-on (Optional)</h3>
+              <span class="download-size">~103 MB &middot; tar.gz</span>
+              <p>Optional Google Play Services compatibility layer. Never bundled into system.img by default.</p>
+            </div>
+            <a class="btn btn-tonal btn-sm" href="https://github.com/devwithzachary/AndroidOnVita/releases/latest/download/microg-addon.tar.gz">Download microG</a>
+          </article>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Installation methods">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="tab-online">Lightweight VPK + Wi-Fi</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-offline">Offline PC / SD Transfer</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-microg">Optional microG</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-online" role="tabpanel">
+          <ol class="steps">
+            <li>Install <strong>AndroidOnVita.vpk</strong> on your PS Vita using VitaShell.</li>
+            <li>Launch <strong>AndroidOnVita</strong> and follow the Setup Wizard to copy boot files to <code>ux0:android/</code>.</li>
+            <li>Select <strong>Download OS</strong> to fetch <code>system.img</code> and <code>vendor.img</code> over Wi-Fi (resumes if cancelled or dropped).</li>
+            <li>Select <strong>Boot Android</strong>. A <code>2 GB</code> <code>userdata.img</code> and <code>64 MB</code> <code>cache.img</code> are created on first boot.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="tab-offline" role="tabpanel">
+          <ol class="steps">
+            <li>Download and extract <strong>AndroidOnVita-release-0.1.0.zip</strong> on your computer.</li>
+            <li>Transfer and install <strong>AndroidOnVita.vpk</strong> via VitaShell.</li>
+            <li>Copy the extracted <code>android/</code> folder directly to <code>ux0:android/</code> on your SD2Vita card.</li>
+            <li>Launch <strong>AndroidOnVita</strong> and select <strong>Boot Android</strong>.</li>
+          </ol>
+          <div class="code-block">
+            <pre>adb connect &lt;vita-ip&gt;:5555</pre>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-microg" role="tabpanel">
+          <ol class="steps">
+            <li>Download <strong>microg-addon.tar.gz</strong> from the GitHub Release page.</li>
+            <li>Copy it to <code>ux0:android/microg-addon.tar.gz</code> on your PS Vita.</li>
+            <li>Boot Android normally. On boot, AndroidOnVita installs the APKs and grants <code>FAKE_PACKAGE_SIGNATURE</code> automatically.</li>
+            <li>To remove later, uninstall microG from Android Settings and delete <code>ux0:android/microg-addon.tar.gz</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Roadmap</p>
+          <h2 class="section-title">Path from v0.1.0 to v1.0.0.</h2>
+          <p class="section-desc">
+            Every milestone builds toward a stable daily-use release alongside upstream driver work in LinuxOnVita.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card current">
+            <span class="roadmap-ver">v0.1.0 &middot; Released</span>
+            <h3>First Public Release</h3>
+            <p>Android 8.1 Go, zero-copy CDRAM PRIME graphics, Wi-Fi, battery telemetry, audio HAL, sleep/wake, F-Droid, optional microG, and VPK downloader.</p>
+            <div class="roadmap-dep">Base: LinuxOnVita v2.0.0</div>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-ver">v0.2.0 &middot; Next</span>
+            <h3>UI Polish &amp; Media Codecs</h3>
+            <p>Fix remaining rendering glitches, register OMX audio/video codecs for OGG ringtones and UI sounds, tune lmkd, add SHA-256 checks, and size picker for userdata.img.</p>
+            <div class="roadmap-dep">Deps: Android userspace + VPK</div>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-ver">v0.3.0 &middot; Planned</span>
+            <h3>Vita 2000, PSTV &amp; Bluetooth</h3>
+            <p>Verify Vita 2000 LCD PWM backlight, validate PSTV 720p HDMI, USB host, and Ethernet, and enable Bluetooth audio and controllers.</p>
+            <div class="roadmap-dep">Deps: LinuxOnVita v2.0.0 BT fix</div>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-ver">v0.4.0 &middot; Planned</span>
+            <h3>USB ADB/MTP &amp; Sensors</h3>
+            <p>Add wired USB ADB and MTP file transfer, 6-axis IMU/compass sensors HAL, and a lightweight VitaSettings app with safe Reboot-to-VitaOS.</p>
+            <div class="roadmap-dep">Deps: LinuxOnVita v2.1.0</div>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-ver">v0.5.0 &middot; Planned</span>
+            <h3>H.264 Decode &amp; Deep Sleep</h3>
+            <p>Hook Toshiba Venezia v4l2_m2m H.264 decoding into Android OMX for 60 FPS video/Moonlight and complete full PM_SUSPEND_MEM standby.</p>
+            <div class="roadmap-dep">Deps: LinuxOnVita v2.2.0</div>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-ver">v1.0.0 &middot; Target</span>
+            <h3>Stable Release Hardening</h3>
+            <p>SELinux enforcing, persistent release signing keys, secure ADB toggle, L + R recovery menu, and optional Sony card, camera, and DMA support.</p>
+            <div class="roadmap-dep">Deps: LinuxOnVita v2.3.0</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2 class="section-title">Common questions.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Can I dual-boot AndroidOnVita and LinuxOnVita on the same SD2Vita?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">Yes. AndroidOnVita uses Title ID <code>ANDONVITA</code> and stores all files under <code>ux0:android/</code>, completely separate from LinuxOnVita (<code>LNXONVITA</code> and <code>ux0:linux/</code>).</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Why Android 8.1 Go instead of Android 10 or newer?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">On a 444 MHz Cortex-A9 with 512 MB LPDDR2 RAM, Android 8.1 Go uses significantly less memory and pairs cleanly with legacy HWUI on OpenGL ES 2.0. Our initial Android 10 Go bring-up is archived in the repository for reference.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Does it modify my VitaOS system partitions or games?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">No. Android runs entirely from loopback image files inside <code>ux0:android/</code>. Rebooting returns your console straight back to VitaOS.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Why are there no brightness controls on my PS Vita 1000?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">PS Vita 1000 uses an OLED panel initialized at fixed hardware gamma without a runtime PWM backlight controller. Display sleep and wake work normally. Dynamic PWM brightness is supported on PS Vita 2000 LCD models only.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Does Google Play come pre-installed?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">No. Full Google Mobile Services would consume too much of the Vita's 512 MB RAM. F-Droid is pre-installed, and an optional <code>microg-addon.tar.gz</code> archive is provided if you need Google Play Services compatibility.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#" class="brand">
+          <img src="assets/logo.png" alt="AndroidOnVita Logo" class="brand-logo" width="28" height="28">
+          <span>AndroidOnVita</span>
+        </a>
+        <div class="footer-links">
+          <a href="https://github.com/devwithzachary/AndroidOnVita" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/devwithzachary/LinuxOnVita" target="_blank" rel="noopener">LinuxOnVita</a>
+          <a href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.patreon.com/DevWithZachary" target="_blank" rel="noopener">Patreon</a>
+          <a href="https://www.buymeacoffee.com/devwithzachary" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        Open source under the GPL-3.0 license. PlayStation Vita and PlayStation TV are trademarks of Sony Interactive Entertainment Inc. Android is a trademark of Google LLC. AndroidOnVita is an independent community project and is not affiliated with Sony or Google.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
